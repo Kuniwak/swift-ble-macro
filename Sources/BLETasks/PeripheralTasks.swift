@@ -3,7 +3,7 @@ import CoreBluetooth
 import CoreBluetoothTestable
 
 
-public protocol PeripheralTasksProtocol: AnyActor {
+public protocol PeripheralTasksProtocol: Actor {
     func discoverServices(searching serviceUUIDs: [CBUUID]?) async -> Result<[any ServiceProtocol], PeripheralTaskFailure>
     func discoverService(searching uuid: CBUUID) async -> Result<any ServiceProtocol, PeripheralTaskFailure>
     func discoverCharacteristics(searching characteristicUUIDs: [CBUUID]?, forServiceUUIDs serviceUUIDs: [CBUUID]?) async -> Result<[any CharacteristicProtocol], PeripheralTaskFailure>

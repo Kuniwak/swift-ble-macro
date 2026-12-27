@@ -2,7 +2,7 @@ import Foundation
 
 
 public enum Tasks {
-    public static func race2<T>(
+    public static func race2<T: Sendable>(
         @_implicitSelfCapture _ operation1: @escaping @Sendable () async -> T,
         @_implicitSelfCapture _ operation2: @escaping @Sendable () async -> T
     ) async -> T {
@@ -17,7 +17,7 @@ public enum Tasks {
     }
     
     
-    public static func timeout<T>(
+    public static func timeout<T: Sendable>(
         duration: TimeInterval,
         @_implicitSelfCapture _ operation: @escaping @Sendable () async -> T
     ) async -> Result<T, TimeoutError> {
