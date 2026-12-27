@@ -45,29 +45,29 @@ public func shortArrayGen<T>() -> Gen<[T]> where T: Arbitrary {
 }
 
 
-public let shortStringGen: Gen<String> = shortArrayGen()
+nonisolated(unsafe) public let shortStringGen: Gen<String> = shortArrayGen()
     .map(String.init(_:))
 
 
-public let descriptionGen: Gen<String?> = Gen<String?>
+nonisolated(unsafe) public let descriptionGen: Gen<String?> = Gen<String?>
     .one(of: [
         shortStringGen.map(Optional.some),
         Gen.pure(nil)
     ])
 
 
-public let dataGen: Gen<Data> = shortArrayGen()
+nonisolated(unsafe) public let dataGen: Gen<Data> = shortArrayGen()
     .map(Data.init(_:))
 
 
-extension AssertCCCD: @retroactive Arbitrary {
+extension AssertCCCD: Arbitrary {
     public static var arbitrary: Gen<AssertCCCD> {
         return descriptionGen.map(AssertCCCD.init(description:))
     }
 }
 
 
-extension AssertCharacteristic: @retroactive Arbitrary {
+extension AssertCharacteristic: Arbitrary {
     public static var arbitrary: Gen<AssertCharacteristic> {
         Gen
             .zip(
@@ -82,7 +82,7 @@ extension AssertCharacteristic: @retroactive Arbitrary {
 }
 
 
-extension AssertDescriptor: @retroactive Arbitrary {
+extension AssertDescriptor: Arbitrary {
     public static var arbitrary: Gen<AssertDescriptor> {
         return Gen
             .zip(descriptionGen, UUID.arbitrary)
@@ -91,7 +91,7 @@ extension AssertDescriptor: @retroactive Arbitrary {
 }
 
 
-extension AssertService: @retroactive Arbitrary {
+extension AssertService: Arbitrary {
     public static var arbitrary: Gen<AssertService> {
         return Gen
             .zip(
@@ -104,7 +104,7 @@ extension AssertService: @retroactive Arbitrary {
 }
 
 
-extension AssertValue: @retroactive Arbitrary {
+extension AssertValue: Arbitrary {
     public static var arbitrary: Gen<AssertValue> {
         return Gen
             .zip(
@@ -116,14 +116,14 @@ extension AssertValue: @retroactive Arbitrary {
 }
 
 
-extension Icon: @retroactive Arbitrary {
+extension Icon: Arbitrary {
     public static var arbitrary: Gen<Icon> {
         Gen.fromElements(of: allCases)
     }
 }
 
 
-extension Macro: @retroactive Arbitrary {
+extension Macro: Arbitrary {
     public static var arbitrary: Gen<Macro> {
         return Gen
             .zip(
@@ -137,7 +137,7 @@ extension Macro: @retroactive Arbitrary {
 }
 
 
-extension BLEMacro.Operation: @retroactive Arbitrary {
+extension BLEMacro.Operation: Arbitrary {
     public static var arbitrary: Gen<BLEMacro.Operation> {
         return Gen.one(of: [
             Write.arbitrary.map(Operation.write),
@@ -150,7 +150,7 @@ extension BLEMacro.Operation: @retroactive Arbitrary {
 }
 
 
-extension BLEMacro.Property: @retroactive Arbitrary {
+extension BLEMacro.Property: Arbitrary {
     public static var arbitrary: Gen<BLEMacro.Property> {
         return Gen
             .zip(PropertyName.arbitrary, PropertyRequirement?.arbitrary)
@@ -159,21 +159,21 @@ extension BLEMacro.Property: @retroactive Arbitrary {
 }
 
 
-extension PropertyName: @retroactive Arbitrary {
+extension PropertyName: Arbitrary {
     public static var arbitrary: Gen<PropertyName> {
         Gen.fromElements(of: allCases)
     }
 }
 
 
-extension PropertyRequirement: @retroactive Arbitrary {
+extension PropertyRequirement: Arbitrary {
     public static var arbitrary: Gen<PropertyRequirement> {
         Gen.fromElements(of: allCases)
     }
 }
 
 
-extension Read: @retroactive Arbitrary {
+extension Read: Arbitrary {
     public static var arbitrary: Gen<Read> {
         return Gen
             .zip(
@@ -187,7 +187,7 @@ extension Read: @retroactive Arbitrary {
 }
 
 
-extension Sleep: @retroactive Arbitrary {
+extension Sleep: Arbitrary {
     public static var arbitrary: Gen<Sleep> {
         return Gen
             .zip(descriptionGen, UInt.arbitrary)
@@ -196,7 +196,7 @@ extension Sleep: @retroactive Arbitrary {
 }
 
 
-extension Value: @retroactive Arbitrary {
+extension Value: Arbitrary {
     public static var arbitrary: Gen<Value> {
         Gen.one(of: [
             dataGen.map(Value.data),
@@ -206,7 +206,7 @@ extension Value: @retroactive Arbitrary {
 }
 
 
-extension WaitForNotification: @retroactive Arbitrary {
+extension WaitForNotification: Arbitrary {
     public static var arbitrary: Gen<WaitForNotification> {
         return Gen
             .zip(
@@ -220,7 +220,7 @@ extension WaitForNotification: @retroactive Arbitrary {
 }
 
 
-extension Write: @retroactive Arbitrary {
+extension Write: Arbitrary {
     public static var arbitrary: Gen<Write> {
         return Gen
             .zip(
@@ -235,7 +235,7 @@ extension Write: @retroactive Arbitrary {
 }
 
 
-extension WriteDescriptor: @retroactive Arbitrary {
+extension WriteDescriptor: Arbitrary {
     public static var arbitrary: Gen<WriteDescriptor> {
         return Gen
             .zip(
@@ -250,7 +250,7 @@ extension WriteDescriptor: @retroactive Arbitrary {
 }
 
 
-extension WritingType: @retroactive Arbitrary {
+extension WritingType: Arbitrary {
     public static var arbitrary: Gen<WritingType> {
         Gen.fromElements(of: allCases)
     }
